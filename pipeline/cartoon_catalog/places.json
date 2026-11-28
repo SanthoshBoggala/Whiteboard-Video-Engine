@@ -1,0 +1,338 @@
+[
+ {
+  "name": "airport",
+  "use": "travel, flights, trips abroad"
+ },
+ {
+  "name": "hospital",
+  "use": "health, insurance, medical bills"
+ },
+ {
+  "name": "gym",
+  "use": "fitness, habits, discipline"
+ },
+ {
+  "name": "courtroom",
+  "use": "law, disputes, fraud trials"
+ },
+ {
+  "name": "library",
+  "use": "research, reading, learning"
+ },
+ {
+  "name": "stadium",
+  "use": "sports, crowds, big events"
+ },
+ {
+  "name": "farm",
+  "use": "food, agriculture, rural income"
+ },
+ {
+  "name": "barn",
+  "use": "farming, storage, country life"
+ },
+ {
+  "name": "factory",
+  "use": "manufacturing, production, supply"
+ },
+ {
+  "name": "warehouse",
+  "use": "logistics, inventory, shipping"
+ },
+ {
+  "name": "construction_site",
+  "use": "building, projects, growth"
+ },
+ {
+  "name": "stock_exchange",
+  "use": "trading, markets, listings"
+ },
+ {
+  "name": "trading_floor",
+  "use": "trading, markets, crashes"
+ },
+ {
+  "name": "casino",
+  "use": "gambling, risk, luck"
+ },
+ {
+  "name": "restaurant",
+  "use": "dining out, food costs, business"
+ },
+ {
+  "name": "cafe",
+  "use": "coffee, small spending, chats"
+ },
+ {
+  "name": "supermarket",
+  "use": "groceries, prices, inflation"
+ },
+ {
+  "name": "mall",
+  "use": "shopping, consumer spending"
+ },
+ {
+  "name": "garage",
+  "use": "cars, repairs, DIY"
+ },
+ {
+  "name": "bus_stop",
+  "use": "commute, waiting, public transport"
+ },
+ {
+  "name": "subway",
+  "use": "commuting, city life, transit"
+ },
+ {
+  "name": "train_station",
+  "use": "journeys, commuting, waiting"
+ },
+ {
+  "name": "highway",
+  "use": "road trips, speed, long journeys"
+ },
+ {
+  "name": "bridge",
+  "use": "connections, transitions, infrastructure"
+ },
+ {
+  "name": "harbor",
+  "use": "trade, shipping, imports"
+ },
+ {
+  "name": "ship_deck",
+  "use": "voyage, sailing, cruises"
+ },
+ {
+  "name": "lighthouse",
+  "use": "guidance, safety, warnings"
+ },
+ {
+  "name": "forest",
+  "use": "nature, growth, getting lost"
+ },
+ {
+  "name": "jungle",
+  "use": "wild risk, exploration, survival"
+ },
+ {
+  "name": "snow_mountain",
+  "use": "extreme challenge, cold, summits"
+ },
+ {
+  "name": "volcano",
+  "use": "sudden eruption, danger, crisis"
+ },
+ {
+  "name": "cave",
+  "use": "hidden, secrets, deep dive"
+ },
+ {
+  "name": "canyon",
+  "use": "gaps, deep divides, exploration"
+ },
+ {
+  "name": "river",
+  "use": "flow, cash flow, journey"
+ },
+ {
+  "name": "lake",
+  "use": "peace, saving, calm"
+ },
+ {
+  "name": "waterfall",
+  "use": "abundance, flow, power"
+ },
+ {
+  "name": "island",
+  "use": "escape, isolation, retirement"
+ },
+ {
+  "name": "space",
+  "use": "big ideas, future, innovation"
+ },
+ {
+  "name": "moon",
+  "use": "moonshots, hype, ambition"
+ },
+ {
+  "name": "lab",
+  "use": "science, research, experiments"
+ },
+ {
+  "name": "auction_house",
+  "use": "bidding, selling, valuable items"
+ },
+ {
+  "name": "jewelry_store",
+  "use": "luxury, gold, diamonds"
+ },
+ {
+  "name": "pawn_shop",
+  "use": "desperate cash, loans, selling stuff"
+ },
+ {
+  "name": "real_estate_office",
+  "use": "property, mortgages, homes"
+ },
+ {
+  "name": "apartment_building",
+  "use": "renting, city housing, landlords"
+ },
+ {
+  "name": "suburb_street",
+  "use": "family life, mortgages, neighbours"
+ },
+ {
+  "name": "backyard",
+  "use": "home life, weekends, small projects"
+ },
+ {
+  "name": "bedroom",
+  "use": "sleep, mornings, personal worries"
+ },
+ {
+  "name": "living_room_night",
+  "use": "evening, family, quiet worries"
+ },
+ {
+  "name": "rooftop",
+  "use": "city night, big thoughts, secrets"
+ },
+ {
+  "name": "balcony",
+  "use": "city sunset, reflection, rent"
+ },
+ {
+  "name": "garden",
+  "use": "growth, patience, compounding"
+ },
+ {
+  "name": "wedding_hall",
+  "use": "weddings, big expenses, family"
+ },
+ {
+  "name": "tax_office",
+  "use": "taxes, filing, paperwork"
+ },
+ {
+  "name": "post_office",
+  "use": "mail, delivery, bills"
+ },
+ {
+  "name": "news_studio",
+  "use": "breaking news, media, reports"
+ },
+ {
+  "name": "podcast_studio",
+  "use": "interviews, talk, creators"
+ },
+ {
+  "name": "tent_camp",
+  "use": "camping, night outdoors, budget trips"
+ },
+ {
+  "name": "gas_station",
+  "use": "fuel prices, road trips, cars"
+ },
+ {
+  "name": "bakery",
+  "use": "food business, small shop, treats"
+ },
+ {
+  "name": "pharmacy",
+  "use": "medicine, health costs, drugs"
+ },
+ {
+  "name": "market_stall",
+  "use": "street trade, small business, bargaining"
+ },
+ {
+  "name": "village",
+  "use": "rural life, community, simple living"
+ },
+ {
+  "name": "castle",
+  "use": "history, kingdoms, power, medieval"
+ },
+ {
+  "name": "pyramid_desert",
+  "use": "ancient, mysteries, old wealth"
+ },
+ {
+  "name": "sports_field",
+  "use": "team sports, games, competition"
+ },
+ {
+  "name": "track",
+  "use": "racing, running, speed"
+ },
+ {
+  "name": "swimming_pool",
+  "use": "summer, leisure, swimming"
+ },
+ {
+  "name": "ski_slope",
+  "use": "winter sport, downhill, vacations"
+ },
+ {
+  "name": "farm_field_sunset",
+  "use": "harvest, end of day, rural calm"
+ },
+ {
+  "name": "rainy_street",
+  "use": "gloom, bad days, losses"
+ },
+ {
+  "name": "foggy_morning",
+  "use": "uncertainty, unclear future, early start"
+ },
+ {
+  "name": "office_night",
+  "use": "overtime, hustle, late work"
+ },
+ {
+  "name": "bank_vault",
+  "use": "safe storage, gold, security"
+ },
+ {
+  "name": "atm_street",
+  "use": "cash withdrawal, night spending"
+ },
+ {
+  "name": "elevator",
+  "use": "promotion, ups and downs, waiting"
+ },
+ {
+  "name": "conference_room",
+  "use": "meetings, strategy, presentations"
+ },
+ {
+  "name": "cubicle_office",
+  "use": "corporate job, routine, 9-to-5"
+ },
+ {
+  "name": "home_office",
+  "use": "remote work, freelancing"
+ },
+ {
+  "name": "parking_lot",
+  "use": "cars, fees, shopping trips"
+ },
+ {
+  "name": "playground",
+  "use": "kids, childhood, family"
+ },
+ {
+  "name": "crossroads",
+  "use": "big decisions, choices, direction"
+ },
+ {
+  "name": "tunnel",
+  "use": "dark times, passing through, commute"
+ },
+ {
+  "name": "desert_road",
+  "use": "long journey, emptiness, travel"
+ }
+]

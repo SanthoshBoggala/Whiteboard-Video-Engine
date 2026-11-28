@@ -14,7 +14,8 @@ from models import Storyboard
 
 PROMPT = Path(__file__).parent / "prompts" / "publish_kit.md"
 FONT = ROOT / "renderer" / "public" / "fonts" / "inter-latin-700-normal.woff2"
-DEFAULT_FOOTER = "Voice: AI-generated narration. Visuals: animated illustrations made with code."
+DEFAULT_FOOTER = ""  # put a line in input/description_footer.txt to add one to every description
+MAX_HASHTAGS = 15  # YouTube ignores ALL hashtags when a video has more than 15
 _spec = importlib.util.spec_from_file_location("plan", Path(__file__).parent / "0_plan_scenes.py")
 plan = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(plan)  # reuse call_gemini (module name starts with a digit)
@@ -39,13 +40,21 @@ def chapter_candidates(sb: Storyboard) -> list[tuple[float, str, str]]:
     return rows if len(rows) >= 3 else []
 
 
-def clean_tags(tags: list, limit: int = 15) -> list[str]:
+def clean_tags(tags: list, limit: int = MAX_HASHTAGS) -> list[str]:
+    """lower-case, no duplicates. Hashtags in input/hashtags_always.txt go on every video; the video's own fill the rest."""
+    f = INPUT / "hashtags_always.txt"
+    always = clean_tags_raw(f.read_text().split()) if f.exists() else []
+    own = [t for t in clean_tags_raw(tags) if t not in always]
+    return own[: max(0, limit - len(always))] + always
+
+
+def clean_tags_raw(tags: list) -> list[str]:
     out = []
     for t in tags:
-        t = "#" + re.sub(r"[^\w]", "", str(t).lstrip("#"))
-        if len(t) > 1 and t.lower() not in [x.lower() for x in out]:
+        t = "#" + re.sub(r"[^\w]", "", str(t).lstrip("#")).lower()
+        if len(t) > 1 and t not in out:
             out.append(t)
-    return out[:limit]
+    return out
 
 
 def fake_kit(story: str, rows) -> dict:  # offline smoke test (WBVE_FAKE_GEMINI)
@@ -83,7 +92,7 @@ LOOKS = {  # theme -> palette; figure = stick figure on the right (landscape) / 
     "paper": dict(bg="#EDEBDD", ink="#15233F", big="#B8481F", stroke="none", sub="#5B6478", badge="#15233F", badge_ink="#EDEBDD", figure=False),
     "cartoon": dict(bg="#F4EFE2", ink="#1A1A1A", big="#2FA36B", stroke="10px #1A1A1A", sub="#1A1A1A", badge="#D9534F", badge_ink="#fff", figure=True),
 }
-THEME_LOOK = {"dark": "dark", "shorts": "dark", "paper": "paper", "papershorts": "paper"}  # everything else: cartoon look
+THEME_LOOK = {"dark": "dark", "navy": "dark", "shorts": "dark", "paper": "paper", "papershorts": "paper"}  # everything else: cartoon look
 MOUTH = {"happy": '<path d="M 200 198 Q 235 238 270 198" stroke-width="9"/>',
          "excited": '<path d="M 198 196 Q 235 250 272 196 Z" fill="#F28B9B" stroke-width="7"/>',
          "shocked": '<ellipse cx="235" cy="214" rx="16" ry="24" fill="#1A1A1A"/>',
@@ -169,7 +178,8 @@ def main():
     desc = kit["description"].strip()
     if chapters:
         desc += "\n\nChapters:\n" + chapters
-    desc += "\n\n" + footer
+    if footer:
+        desc += "\n\n" + footer
     if music.exists() and credit_f.exists():
         desc += "\nMusic: " + credit_f.read_text().strip()
     if tags:
@@ -187,7 +197,7 @@ def main():
              "TITLE", title, f"({len(title)} characters)", "", "ALTERNATIVE TITLES", *[f"- {t}" for t in kit.get("alt_titles", [])], "",
              "DESCRIPTION (copy everything between the lines)", "-" * 70, desc, "-" * 70, "",
              "HASHTAGS", " ".join(tags), "(YouTube ignores all hashtags if a video has more than 15; the first 3 show above the title)", "",
-             "TAGS (YouTube Studio > Show more > Tags)", ", ".join(str(t) for t in kit.get("tags", [])), "",
+             "TAGS (YouTube Studio > Show more > Tags)", ", ".join(t.lstrip("#") for t in tags), "",
              "PINNED COMMENT", kit.get("pinned_comment", ""), "",
              "THUMBNAIL", f"file: thumbnail.png   text: {th.get('top', '')} | {th.get('big', '')} | {th.get('bottom', '')} | {th.get('badge', '')}",
              "(edit thumbnail.html and re-open it in Chrome if you want to change the wording)", "",

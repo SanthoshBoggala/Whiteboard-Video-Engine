@@ -1,0 +1,266 @@
+[
+ {
+  "name": "wallet",
+  "use": "cash, savings, spending"
+ },
+ {
+  "name": "safe",
+  "use": "secure savings, vault"
+ },
+ {
+  "name": "coin_stack",
+  "use": "savings, accumulated wealth"
+ },
+ {
+  "name": "cash_bills",
+  "use": "paper money, cash"
+ },
+ {
+  "name": "gold_bar",
+  "use": "gold, hard assets"
+ },
+ {
+  "name": "bitcoin",
+  "use": "crypto, digital currency"
+ },
+ {
+  "name": "stock_ticker",
+  "use": "stock prices, live market"
+ },
+ {
+  "name": "candlestick",
+  "use": "trading chart, price swings"
+ },
+ {
+  "name": "pie_chart",
+  "use": "share, allocation, portfolio mix"
+ },
+ {
+  "name": "bar_chart",
+  "use": "comparison, statistics, growth"
+ },
+ {
+  "name": "percent_sign",
+  "use": "rates, interest, returns"
+ },
+ {
+  "name": "handshake",
+  "use": "deal, agreement, trust"
+ },
+ {
+  "name": "megaphone",
+  "use": "announcement, marketing, shouting"
+ },
+ {
+  "name": "magnifier",
+  "use": "research, inspect, search"
+ },
+ {
+  "name": "briefcase",
+  "use": "job, business, career"
+ },
+ {
+  "name": "contract_pen",
+  "use": "signing, agreement, fine print"
+ },
+ {
+  "name": "tax_form",
+  "use": "taxes, filing, returns"
+ },
+ {
+  "name": "for_sale_sign",
+  "use": "selling, property listing"
+ },
+ {
+  "name": "price_tag",
+  "use": "price, cost, discount"
+ },
+ {
+  "name": "shopping_bag",
+  "use": "shopping, sale, retail"
+ },
+ {
+  "name": "delivery_box",
+  "use": "parcel, shipping, order"
+ },
+ {
+  "name": "truck",
+  "use": "delivery, logistics, supply"
+ },
+ {
+  "name": "plane",
+  "use": "travel, flight, abroad"
+ },
+ {
+  "name": "ship",
+  "use": "trade, shipping, cargo"
+ },
+ {
+  "name": "factory",
+  "use": "manufacturing, industry, production"
+ },
+ {
+  "name": "store_front",
+  "use": "shop, small business, retail"
+ },
+ {
+  "name": "tool_box",
+  "use": "toolkit, repairs, skills"
+ },
+ {
+  "name": "hammer",
+  "use": "build, fix, judgement"
+ },
+ {
+  "name": "wrench",
+  "use": "repair, maintenance"
+ },
+ {
+  "name": "gear",
+  "use": "process, system, settings"
+ },
+ {
+  "name": "battery",
+  "use": "energy, burnout, recharge"
+ },
+ {
+  "name": "plug",
+  "use": "power, connection, utility"
+ },
+ {
+  "name": "cloud",
+  "use": "online, storage, internet"
+ },
+ {
+  "name": "email",
+  "use": "message, inbox, scam mail"
+ },
+ {
+  "name": "chat_bubble",
+  "use": "conversation, talk, advice"
+ },
+ {
+  "name": "bell",
+  "use": "alert, notification, reminder"
+ },
+ {
+  "name": "flag",
+  "use": "goal, milestone, country"
+ },
+ {
+  "name": "target",
+  "use": "goal, aim, bullseye"
+ },
+ {
+  "name": "compass",
+  "use": "direction, guidance, strategy"
+ },
+ {
+  "name": "map_pin",
+  "use": "location, place, destination"
+ },
+ {
+  "name": "calendar",
+  "use": "dates, deadlines, schedule"
+ },
+ {
+  "name": "book",
+  "use": "learning, reading, rules"
+ },
+ {
+  "name": "graduation_cap",
+  "use": "education, degree, school"
+ },
+ {
+  "name": "medal",
+  "use": "award, achievement, winning"
+ },
+ {
+  "name": "crown",
+  "use": "king, top, luxury"
+ },
+ {
+  "name": "diamond",
+  "use": "luxury, valuable, rare"
+ },
+ {
+  "name": "coffee_cup",
+  "use": "daily habit, small spending, break"
+ },
+ {
+  "name": "heart",
+  "use": "love, health, care"
+ },
+ {
+  "name": "broken_heart",
+  "use": "heartbreak, loss, regret"
+ },
+ {
+  "name": "skull",
+  "use": "danger, death, ruin"
+ },
+ {
+  "name": "warning_sign",
+  "use": "risk, caution, danger"
+ },
+ {
+  "name": "question_mark",
+  "use": "doubt, unknown, confusion"
+ },
+ {
+  "name": "lightning",
+  "use": "speed, energy, shock"
+ },
+ {
+  "name": "sun",
+  "use": "daytime, good news, optimism"
+ },
+ {
+  "name": "tree",
+  "use": "growth, nature, long term"
+ },
+ {
+  "name": "tent",
+  "use": "camping, shelter, frugal living"
+ },
+ {
+  "name": "signpost",
+  "use": "choices, direction, crossroads"
+ },
+ {
+  "name": "atm",
+  "use": "cash withdrawal, banking"
+ },
+ {
+  "name": "mailbox",
+  "use": "letters, bills, post"
+ },
+ {
+  "name": "vending_machine",
+  "use": "snacks, impulse buying"
+ },
+ {
+  "name": "podium",
+  "use": "ranking, winners, competition"
+ },
+ {
+  "name": "barrel",
+  "use": "oil, storage, commodities"
+ },
+ {
+  "name": "bicycle",
+  "use": "commute, cheap transport, exercise"
+ },
+ {
+  "name": "brain",
+  "use": "mind, thinking, psychology"
+ },
+ {
+  "name": "tulip",
+  "use": "tulip bulb, flower bubble, collectibles"
+ },
+ {
+  "name": "greater",
+  "use": "bigger than, worth more than, compare"
+ }
+]

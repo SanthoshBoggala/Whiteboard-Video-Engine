@@ -1,6 +1,6 @@
 // Mirrors pipeline/models.py (hand-kept in sync; pipeline validates before this ever sees data).
 export type Accent = "blue" | "green" | "red";
-export type ThemeName = "whiteboard" | "illustrated" | "shorts" | "dark" | "paper" | "papershorts" | "cartoon";
+export type ThemeName = "whiteboard" | "illustrated" | "shorts" | "dark" | "paper" | "papershorts" | "cartoon" | "navy";
 
 export type Asset = { id: string; query: string; prompt?: string; cue_word?: string; path?: string | null };
 export type Cue = { ref: string; word: string; offset_frames: number };
@@ -31,18 +31,21 @@ export type ShortStatP = {label: string; value: string; sub?: string; tone: Tone
 export type ShortListP = {title?: string; items: string[]; tone: Tone};
 export type CharP = {
   mood: "happy" | "shocked" | "thinking" | "sad" | "angry" | "excited" | "worried";
-  pose: "down" | "cheer" | "shrug" | "point" | "think" | "wide" | "kneel" | "bend" | "sit";
-  hat: "none" | "cap" | "explorer"; hair: "none" | "messy"; outfit: "none" | "fur" | "suit"; shake: boolean; say?: string;
+  pose: string;  // see pipeline/cartoon_catalog/poses.json and themes/cartoon/CATALOG.md
+  hat: "none" | "cap" | "explorer"; hair: "none" | "messy"; outfit: "none" | "fur" | "suit" | "hoodie" | "dress"; hair_style?: "spiky" | "short" | "long" | "bun" | "curly" | "bald"; beard?: boolean; glasses?: boolean; skin?: "light" | "tan" | "dark"; shirt?: "blue" | "black" | "red" | "green" | "white"; shake: boolean; say?: string; think?: string; fx: "none" | "money_rain" | "hero" | "sweat";
 };
 export type ItemP = {kind: string; label?: string; arrow?: "up" | "down"};
 export type VsSideP = {mark?: "check" | "cross"; label?: string; character?: CharP; items: ItemP[]};
 export type CartoonSceneP = {
-  layout: "stage" | "versus";
-  place: "room" | "outdoor" | "office" | "city" | "plain" | "desert" | "sunset" | "night";
+  layout: "stage" | "versus" | "stat" | "list" | "chart";
+  place: string;  // see themes/cartoon/CATALOG.md
   characters: CharP[];
   items: ItemP[];
   caption?: string;
   versus?: {first: VsSideP; second: VsSideP};
+  stat?: {value: string; label?: string; sub?: string; tone: "green" | "red" | "amber" | "blue"};
+  listing?: {title?: string; items: string[]; mark: "check" | "cross"};
+  chart?: {kind: "line" | "bars"; title?: string; points: number[]; labels?: string[]; prefix?: string; suffix?: string; sub?: string; tone: "green" | "red" | "amber" | "blue"};
 };
 
 export type SceneType =

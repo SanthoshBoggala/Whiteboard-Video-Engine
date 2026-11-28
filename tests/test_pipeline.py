@@ -109,6 +109,51 @@ def test_publish_kit_helpers():
     import importlib.util
     spec = importlib.util.spec_from_file_location("kit", Path(__file__).resolve().parent.parent / "pipeline" / "6_publish_kit.py")
     kit = importlib.util.module_from_spec(spec); spec.loader.exec_module(kit)
-    assert kit.clean_tags(["#Tax Tips", "tax tips", "ABC", "#"]) == ["#TaxTips", "#ABC"]  # dedupe, strip spaces, drop empty
+    r = kit.clean_tags(["#Tax Tips", "tax tips", "ABC", "#"] + [f"x{i}" for i in range(20)])
+    assert r[:2] == ["#taxtips", "#abc"]  # lower-case, dedupe, strip spaces, drop empty
+    assert len(r) == 15 and r[-1] == "#moneymaking"  # YouTube's 15 limit; input/hashtags_always.txt goes on every video
     assert kit.stamp(65) == "01:05" and kit.stamp(3700) == "1:01:40"
     assert kit.chapter_candidates(sb_of("a b", "c d")) == []  # short video: no chapters
+
+
+def test_cartoon_new_places_icons_and_layouts():
+    from models import Storyboard
+    ok = lambda props: Storyboard.model_validate({"meta": {"theme": "cartoon"}, "scenes": [
+        {"id": "s01", "type": "CartoonScene", "narration": "x", "props": props}]})
+    ok({"layout": "stage", "place": "bank", "characters": [{}], "items": [{"kind": "piggy"}, {"kind": "umbrella"}]})
+    ok({"layout": "stat", "place": "night", "stat": {"value": "-40%", "tone": "red"}})
+    ok({"layout": "list", "listing": {"items": ["one", "two"], "mark": "cross"}})
+    for bad in ({"layout": "stat"}, {"layout": "list"}, {"layout": "stage", "place": "not_a_place", "characters": [{}]}):
+        try:
+            ok(bad)
+        except Exception:
+            continue
+        raise AssertionError(f"should reject {bad}")
+
+
+def test_cartoon_action_poses_thoughts_and_effects():
+    from models import Storyboard
+    sb = Storyboard.model_validate({"meta": {"theme": "cartoon"}, "scenes": [{"id": "s01", "type": "CartoonScene", "narration": "x", "props": {
+        "layout": "stage", "place": "beach", "characters": [{"pose": "lounge", "think": "Finally!", "fx": "money_rain"}],
+        "items": [{"kind": "beach_chair"}]}}]})
+    assert sb.scenes[0].props["characters"][0]["fx"] == "money_rain"
+
+
+def test_check_video_flags_slow_opening_and_long_scene():
+    import importlib
+    cv = importlib.import_module("7_check_video")
+    slow = "By the end of this video you will see why so many people never get rich from the stock market today. The number is forty nine percent."
+    sb = sb_of(slow, "short one")
+    sb.scenes[0].start_frame, sb.scenes[0].duration_frames = 0, 60 * 20
+    probs = " | ".join(cv.check(sb))
+    assert "opening sentence" in probs and "promise" in probs and "lasts 20.0s" in probs and "no subscribe" in probs
+    good = sb_of("Forty-nine percent. That is how often your portfolio is red.", "Please subscribe for more.")
+    assert cv.check(good) == []
+
+
+def test_navy_theme_validates_and_allows_only_cartoon_scenes():
+    props = {"layout": "stage", "place": "room", "characters": [{"mood": "happy", "pose": "sit", "skin": "dark", "shirt": "black"}], "items": []}
+    sb = Storyboard.model_validate({"meta": {"theme": "navy"}, "scenes": [{"id": "s01", "type": "CartoonScene", "narration": "x", "props": props}]})
+    assert sb.scenes[0].props["characters"][0]["skin"] == "dark"
+    with pytest.raises(ValidationError):
+        Storyboard.model_validate({"meta": {"theme": "navy"}, "scenes": [{"id": "s01", "type": "ChecklistCard", "narration": "x", "props": {"items": ["a"]}}]})

@@ -1,0 +1,338 @@
+[
+ {
+  "name": "arms_crossed",
+  "use": "skeptical, firm, refusing"
+ },
+ {
+  "name": "hands_clasped",
+  "use": "nervous, polite, hopeful"
+ },
+ {
+  "name": "hands_behind",
+  "use": "calm, waiting, guilty"
+ },
+ {
+  "name": "hand_on_chest",
+  "use": "sincere, promise, pride"
+ },
+ {
+  "name": "facepalm",
+  "use": "regret, a silly mistake"
+ },
+ {
+  "name": "head_in_hands",
+  "use": "despair, stress, big loss"
+ },
+ {
+  "name": "wave",
+  "use": "hello, greeting, goodbye"
+ },
+ {
+  "name": "wave_both",
+  "use": "big hello, welcome"
+ },
+ {
+  "name": "salute",
+  "use": "respect, report in"
+ },
+ {
+  "name": "point_up",
+  "use": "one idea, look up"
+ },
+ {
+  "name": "point_down",
+  "use": "look here, below"
+ },
+ {
+  "name": "point_both",
+  "use": "these two, comparing"
+ },
+ {
+  "name": "present",
+  "use": "here it is, showing"
+ },
+ {
+  "name": "offer_hand",
+  "use": "asking, borrowing, offering"
+ },
+ {
+  "name": "stop_hand",
+  "use": "no, stop, warning"
+ },
+ {
+  "name": "fists_up",
+  "use": "determined, fighting"
+ },
+ {
+  "name": "arms_high",
+  "use": "huge joy, success"
+ },
+ {
+  "name": "flex",
+  "use": "strong, power"
+ },
+ {
+  "name": "flex_both",
+  "use": "very strong, muscle"
+ },
+ {
+  "name": "hands_on_head",
+  "use": "panic, forgot something"
+ },
+ {
+  "name": "hands_on_cheeks",
+  "use": "surprise, shock"
+ },
+ {
+  "name": "phone_call",
+  "use": "calling, advisor, bank call"
+ },
+ {
+  "name": "hold_low",
+  "use": "holding an item, carrying"
+ },
+ {
+  "name": "hold_up",
+  "use": "holding a sign or paper up"
+ },
+ {
+  "name": "hush",
+  "use": "secret, quiet"
+ },
+ {
+  "name": "listen",
+  "use": "listening, hearing news"
+ },
+ {
+  "name": "look_far",
+  "use": "looking ahead, future"
+ },
+ {
+  "name": "hug_self",
+  "use": "cold, fear, insecurity"
+ },
+ {
+  "name": "proud",
+  "use": "proud, pride of ownership"
+ },
+ {
+  "name": "beg",
+  "use": "pleading, asking for help"
+ },
+ {
+  "name": "walk",
+  "use": "walking, journey, steady progress"
+ },
+ {
+  "name": "march",
+  "use": "determined, steady march"
+ },
+ {
+  "name": "tiptoe",
+  "use": "sneaky, careful"
+ },
+ {
+  "name": "leap",
+  "use": "big jump, risk-taking"
+ },
+ {
+  "name": "hop",
+  "use": "small joy, quick win"
+ },
+ {
+  "name": "sprint",
+  "use": "racing, urgency, rush"
+ },
+ {
+  "name": "stumble",
+  "use": "tripping, setback"
+ },
+ {
+  "name": "fall_back",
+  "use": "knocked back, bad news"
+ },
+ {
+  "name": "bow",
+  "use": "thank you, humble, respect"
+ },
+ {
+  "name": "lean_forward",
+  "use": "eager, interested"
+ },
+ {
+  "name": "lean_back",
+  "use": "relaxed, confident"
+ },
+ {
+  "name": "stretch",
+  "use": "relief, waking up"
+ },
+ {
+  "name": "dance",
+  "use": "celebrating, happy"
+ },
+ {
+  "name": "party",
+  "use": "party, big celebration"
+ },
+ {
+  "name": "clap",
+  "use": "applause, well done"
+ },
+ {
+  "name": "victory",
+  "use": "victory, winning"
+ },
+ {
+  "name": "push",
+  "use": "pushing, effort"
+ },
+ {
+  "name": "pull",
+  "use": "pulling, struggle"
+ },
+ {
+  "name": "throw",
+  "use": "throwing, tossing away, spending"
+ },
+ {
+  "name": "catch",
+  "use": "catching, receiving"
+ },
+ {
+  "name": "sit_think",
+  "use": "sitting and thinking"
+ },
+ {
+  "name": "sit_relaxed",
+  "use": "relaxing, rest"
+ },
+ {
+  "name": "sit_slouch",
+  "use": "tired, bored"
+ },
+ {
+  "name": "sit_crossed",
+  "use": "calm, floor sitting"
+ },
+ {
+  "name": "sit_type",
+  "use": "working at a laptop"
+ },
+ {
+  "name": "sit_read",
+  "use": "reading, studying"
+ },
+ {
+  "name": "sit_cry",
+  "use": "sitting and crying, sad"
+ },
+ {
+  "name": "sit_cheer",
+  "use": "celebrating seated"
+ },
+ {
+  "name": "meditate",
+  "use": "meditation, calm mind"
+ },
+ {
+  "name": "kneel_pray",
+  "use": "begging, praying, hoping"
+ },
+ {
+  "name": "kneel_reach",
+  "use": "digging, searching low"
+ },
+ {
+  "name": "crouch",
+  "use": "hiding, picking up"
+ },
+ {
+  "name": "cower",
+  "use": "fear, scared, hiding"
+ },
+ {
+  "name": "sleep",
+  "use": "sleeping, burnout, rest"
+ },
+ {
+  "name": "sunbathe",
+  "use": "lying back, vacation, passive income"
+ },
+ {
+  "name": "shock_back",
+  "use": "jaw drop, stunned"
+ },
+ {
+  "name": "tilt_shrug",
+  "use": "unsure, I don't know"
+ },
+ {
+  "name": "think_walk",
+  "use": "pondering while walking"
+ },
+ {
+  "name": "sneak",
+  "use": "sneaking, secretive"
+ },
+ {
+  "name": "carry_heavy",
+  "use": "carrying a heavy load"
+ },
+ {
+  "name": "burdened",
+  "use": "weight on shoulders, stress"
+ },
+ {
+  "name": "balance",
+  "use": "balancing, unstable, risk"
+ },
+ {
+  "name": "juggle",
+  "use": "busy, multitasking"
+ },
+ {
+  "name": "exhausted",
+  "use": "exhausted, collapsed"
+ },
+ {
+  "name": "curious",
+  "use": "curious, wondering"
+ },
+ {
+  "name": "sigh",
+  "use": "relieved, tired sigh"
+ },
+ {
+  "name": "triumph",
+  "use": "champion, proud win"
+ },
+ {
+  "name": "reach_high",
+  "use": "reaching for a goal"
+ },
+ {
+  "name": "climb",
+  "use": "climbing, hard work upward"
+ },
+ {
+  "name": "open_arms",
+  "use": "welcoming, open"
+ },
+ {
+  "name": "cheer_one",
+  "use": "one arm up, small win"
+ },
+ {
+  "name": "guard",
+  "use": "guarding, protecting, security"
+ },
+ {
+  "name": "chase",
+  "use": "chasing, running after"
+ },
+ {
+  "name": "handshake",
+  "use": "deal, agreement, meeting"
+ }
+]

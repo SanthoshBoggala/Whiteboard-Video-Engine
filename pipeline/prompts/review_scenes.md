@@ -5,7 +5,7 @@ Theme: {{THEME}}
 HARD RULES (a violation makes your output be thrown away):
 1. Same number of scenes, same ids, same order. Every scene's "narration" must be copied EXACTLY, character for character. Never edit, merge, split, add or drop narration.
 2. Every scene's "props" must match its "type" schema exactly (no extra keys, no values outside the allowed lists). Do not change a scene's type unless the type is wrong for the theme.
-3. Use only the types the theme allows (cartoon: every scene is CartoonScene).
+3. Use only the types the theme allows (cartoon and navy: every scene is CartoonScene).
 
 WHAT TO CHECK AND FIX (change only "props", "assets", and "type" when needed):
 - Accuracy: every on-screen word and number must come from that scene's own narration or the story. Remove or replace anything invented (numbers, names, claims). Never add a claim that the narration does not make.

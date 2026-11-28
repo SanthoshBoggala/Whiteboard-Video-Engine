@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from common import INPUT, OUTPUT, ROOT, die, env, load_env
-from models import Storyboard, schema_text
+from models import Storyboard, catalog_text, schema_text
 from align import toks
 from pydantic import ValidationError
 
@@ -134,13 +134,42 @@ def call_gemini(prompt: str) -> str:
 def parse(raw: str, theme: str) -> Storyboard:
     d = json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip())
     d.setdefault("meta", {})["theme"] = theme
+    # Gemini sometimes invents a pose/place/icon or lists one item too many: patch those instead of failing the whole plan
+    from pydantic import ValidationError
+    fallback = {"pose": None, "mood": "thinking", "place": "plain", "kind": "star", "hat": None, "hair": None, "outfit": None, "fx": None}
+    for _ in range(40):
+        try:
+            return Storyboard.model_validate(d)
+        except ValidationError as e:
+            fixed = False
+            for er in e.errors():
+                loc = list(er["loc"])
+                try:
+                    parent = d
+                    for k in loc[:-1]:
+                        parent = parent[k]
+                    key = loc[-1]
+                    if er["type"] == "literal_error" and key in fallback:
+                        print(f"  fixed invalid {key} {parent[key]!r} at {loc}", file=sys.stderr)
+                        if fallback[key] is None:
+                            parent.pop(key)
+                        else:
+                            parent[key] = fallback[key]
+                        fixed = True
+                    elif er["type"] == "too_long" and isinstance(parent[key], list):
+                        parent[key] = parent[key][: er["ctx"]["max_length"]]
+                        fixed = True
+                except (KeyError, IndexError, TypeError):
+                    pass
+            if not fixed:
+                raise
     return Storyboard.model_validate(d)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--story", default=str(INPUT / "story.txt"))
-    ap.add_argument("--theme", default="whiteboard", choices=["whiteboard", "illustrated", "shorts", "dark", "paper", "papershorts", "cartoon"])
+    ap.add_argument("--theme", default="whiteboard", choices=["whiteboard", "illustrated", "shorts", "dark", "paper", "papershorts", "cartoon", "navy"])
     ap.add_argument("--manual", action="store_true", help="print prompt, read storyboard JSON from stdin")
     a = ap.parse_args()
     load_env()
@@ -151,7 +180,7 @@ def main():
     if not tf.exists():
         tf = Path(a.story).parent / "title.txt"
     title_hint = f"Use exactly this title for the TitleCard: {tf.read_text().strip()}" if tf.exists() and tf.read_text().strip() else ""
-    prompt = PROMPT.read_text().replace("{{THEME}}", a.theme).replace("{{SCHEMA}}", schema_text(a.theme)).replace("{{STORY}}", story).replace("{{TITLE_HINT}}", title_hint)
+    prompt = PROMPT.read_text().replace("{{THEME}}", a.theme).replace("{{SCHEMA}}", schema_text(a.theme)).replace("{{STORY}}", story).replace("{{TITLE_HINT}}", title_hint).replace("{{CARTOON_CATALOG}}", catalog_text())
 
     if a.manual:
         print(prompt)

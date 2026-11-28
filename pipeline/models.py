@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Accent = Literal["blue", "green", "red"]
-Theme = Literal["whiteboard", "illustrated", "shorts", "dark", "paper", "papershorts", "cartoon"]
+Theme = Literal["whiteboard", "illustrated", "shorts", "dark", "paper", "papershorts", "cartoon", "navy"]
 Tone = Literal["blue", "teal", "amber", "red", "green"]
 Mark = Literal["check", "cross", "rupee", "user", "debt"]
 from pathlib import Path as _P
@@ -158,19 +158,43 @@ class ShortList(P):  # 2-5 key points
 
 
 # ---- cartoon (16:9, stick figure in code) ----
+# Extra poses / places / icons live in pipeline/cartoon_catalog/*.json ([{"name": ..., "use": ...}]); the drawings are in
+# renderer/src/components/cartoon_extra/. Adding a name there (and the drawing) makes it valid here automatically.
+import json as _json
+
+_CAT = _P(__file__).resolve().parent / "cartoon_catalog"
+EXTRA = {k: (_json.loads((_CAT / f"{k}.json").read_text()) if (_CAT / f"{k}.json").exists() else []) for k in ("places", "icons", "poses")}
+_names = lambda k: tuple(e["name"] for e in EXTRA[k])
+
+
+def catalog_text() -> str:
+    """One-line-per-group list of the extra cartoon assets, for the planner prompt."""
+    return "\n  * ".join(f"extra {k} (use what fits the sentence): " + "; ".join(f"{e['name']} ({e['use']})" for e in EXTRA[k])
+                         for k in ("places", "icons", "poses") if EXTRA[k]) or "(no extra assets)"
+
 class Char(P):
     mood: Literal["happy", "shocked", "thinking", "sad", "angry", "excited", "worried"] = "happy"
-    pose: Literal["down", "cheer", "shrug", "point", "think", "wide", "kneel", "bend", "sit"] = "down"
+    pose: Literal[("down", "cheer", "shrug", "point", "think", "wide", "kneel", "bend", "sit",
+                   "scratch", "hips", "jump", "run", "palms", "slump", "lounge") + _names("poses")] = "down"  # type: ignore[valid-type]
     hat: Literal["none", "cap", "explorer"] = "none"
     hair: Literal["none", "messy"] = "none"
-    outfit: Literal["none", "fur", "suit"] = "none"
+    outfit: Literal["none", "fur", "suit", "hoodie", "dress"] = "none"  # hoodie/dress: navy theme only
+    hair_style: Literal["spiky", "short", "long", "bun", "curly", "bald"] = "spiky"  # navy theme only
+    beard: bool = False  # navy theme only
+    glasses: bool = False  # navy theme only
+    skin: Literal["light", "tan", "dark"] = "light"  # navy theme only: the same person must look the same in every scene
+    shirt: Literal["blue", "black", "red", "green", "white"] = "blue"  # navy theme only
     shake: bool = False  # motion lines around the body (effort, fear, speed)
-    say: str | None = Field(None, max_length=24)
+    say: str | None = Field(None, max_length=24)    # speech bubble
+    think: str | None = Field(None, max_length=24)  # thought cloud
+    fx: Literal["none", "money_rain", "hero", "sweat"] = "none"  # effect around the body
 
 
 class Item(P):
-    kind: Literal["coin", "dollar", "bag", "chart_up", "chart_down", "car", "house", "bank", "laptop", "clock", "shield", "doc", "bulb",
-                  "campfire", "rock", "spear", "crate", "bone"]
+    kind: Literal[("coin", "dollar", "bag", "chart_up", "chart_down", "car", "house", "bank", "laptop", "clock", "shield", "doc", "bulb",
+                  "campfire", "rock", "spear", "crate", "bone",
+                  "piggy", "lock", "key", "calculator", "trophy", "hourglass", "rocket", "cart", "phone", "card", "receipt",
+                  "scale", "fire", "star", "gift", "umbrella", "bench", "beach_chair") + _names("icons")]  # type: ignore[valid-type]
     label: str | None = Field(None, max_length=16)
     arrow: Literal["up", "down"] | None = None
 
@@ -187,18 +211,55 @@ class Versus(P):
     second: VsSide  # drawn on the right
 
 
+class StatBox(P):  # layout "stat": one huge number on a card
+    value: str = Field(max_length=12)
+    label: str | None = Field(None, max_length=34)
+    sub: str | None = Field(None, max_length=44)
+    tone: Literal["green", "red", "amber", "blue"] = "green"
+
+
+class ChartBox(P):  # layout "chart" (navy): a line that draws itself or bars that grow, with a counting number
+    kind: Literal["line", "bars"] = "line"
+    title: str | None = Field(None, max_length=34)
+    points: list[float] = Field(min_length=2, max_length=8)
+    labels: list[str] = Field([], max_length=8)  # one per bar (kind bars)
+    prefix: str = Field("", max_length=3)  # e.g. "$"
+    suffix: str = Field("", max_length=4)  # e.g. "%"
+    sub: str | None = Field(None, max_length=44)
+    tone: Literal["green", "red", "amber", "blue"] = "green"
+
+
+class ListBox(P):  # layout "list": 2-4 ticked lines on a card
+    title: str | None = Field(None, max_length=34)
+    items: list[str] = Field(min_length=2, max_length=4)
+    mark: Literal["check", "cross"] = "check"
+
+
+PLACES = ("room", "outdoor", "office", "city", "plain", "desert", "sunset", "night",
+          "bank", "park", "kitchen", "school", "mountain", "beach", "store", "stage") + _names("places")
+
+
 class CartoonScene(P):
-    layout: Literal["stage", "versus"] = "stage"
-    place: Literal["room", "outdoor", "office", "city", "plain", "desert", "sunset", "night"] = "room"
+    layout: Literal["stage", "versus", "stat", "list", "chart"] = "stage"
+    place: Literal[PLACES] = "room"  # type: ignore[valid-type]
     characters: list[Char] = Field([], max_length=2)
     items: list[Item] = Field([], max_length=4)
     caption: str | None = Field(None, max_length=60)
     versus: Versus | None = None  # used when layout == "versus" (two sides, ✓ / ✗, white background)
+    stat: StatBox | None = None   # used when layout == "stat"
+    listing: ListBox | None = None  # used when layout == "list"
+    chart: ChartBox | None = None  # used when layout == "chart"
 
     @model_validator(mode="after")
     def _layout_needs(self):
         if self.layout == "versus" and not self.versus:
             raise ValueError("layout versus needs a 'versus' object with 'first' and 'second'")
+        if self.layout == "stat" and not self.stat:
+            raise ValueError("layout stat needs a 'stat' object with 'value'")
+        if self.layout == "list" and not self.listing:
+            raise ValueError("layout list needs a 'listing' object with 'items'")
+        if self.layout == "chart" and not self.chart:
+            raise ValueError("layout chart needs a 'chart' object with 'points'")
         if self.layout == "stage" and not self.characters:
             raise ValueError("layout stage needs at least one character")
         return self
@@ -264,7 +325,7 @@ class Storyboard(BaseModel):
 
     @model_validator(mode="after")
     def _cartoon_only(self):
-        bad = [x.id for x in self.scenes if self.meta.theme == "cartoon" and x.type != "CartoonScene"]
+        bad = [x.id for x in self.scenes if self.meta.theme in ("cartoon", "navy") and x.type != "CartoonScene"]
         if bad:
             raise ValueError(f"theme cartoon allows only type CartoonScene; change scenes {bad}")
         return self
@@ -277,7 +338,7 @@ class Storyboard(BaseModel):
 
 
 THEME_TYPES = {  # scene types the planner may use per theme (keeps the planner prompt small)
-    "cartoon": ["CartoonScene"],
+    "cartoon": ["CartoonScene"], "navy": ["CartoonScene"],
     "shorts": ["ShortHook", "ShortStat", "ShortCards", "ShortList", "ShortDonut", "ShortLine"], "papershorts": ["ShortHook", "ShortStat", "ShortCards", "ShortList", "ShortDonut", "ShortLine"],
     "dark": ["ShortHook", "ShortStat", "ShortCards", "ShortList", "ShortDonut", "ShortLine", "BarChartAnimated"],
     "paper": ["ShortHook", "ShortStat", "ShortCards", "ShortList", "ShortDonut", "ShortLine", "BarChartAnimated"],
